@@ -26,4 +26,9 @@ program test
     allocatable x
     dimension x(:, :)
   end block
+
+  block
+    real(8) :: p, q
+    dimension q(3)
+  end block
 end program test

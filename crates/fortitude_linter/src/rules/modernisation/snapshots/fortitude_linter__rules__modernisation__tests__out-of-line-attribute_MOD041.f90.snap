@@ -204,7 +204,7 @@ help: Add 'allocatable' to 'x' declaration on line 25
 25 +     integer, allocatable :: x
 26 |     dimension x(:, :)
 27 |   end block
-28 | end program test
+28 |
 note: This is an unsafe fix and may change runtime behavior
 
 MOD041 [*] Out of line 'dimension' attribute for variable 'x'
@@ -215,7 +215,6 @@ MOD041 [*] Out of line 'dimension' attribute for variable 'x'
 27 |     dimension x(:, :)
    |               ^^^^^^^
 28 |   end block
-29 | end program test
    |
 help: Add 'dimension' to 'x' declaration on line 25
 22 |   end block
@@ -226,5 +225,28 @@ help: Add 'dimension' to 'x' declaration on line 25
 26 |     allocatable x
    -     dimension x(:, :)
 27 |   end block
-28 | end program test
+28 |
+29 |   block
+note: This is an unsafe fix and may change runtime behavior
+
+MOD041 [*] Out of line 'dimension' attribute for variable 'q'
+  --> ./resources/test/fixtures/modernisation/MOD041.f90:32:15
+   |
+30 |   block
+31 |     real(8) :: p, q
+32 |     dimension q(3)
+   |               ^^^^
+33 |   end block
+34 | end program test
+   |
+help: Add 'dimension' to 'q' declaration on line 31
+28 |   end block
+29 |
+30 |   block
+   -     real(8) :: p, q
+   -     dimension q(3)
+31 +     real(8) :: p
+32 +     real(8), dimension(3) :: q
+33 |   end block
+34 | end program test
 note: This is an unsafe fix and may change runtime behavior
