@@ -235,14 +235,9 @@ python3 scripts/add_rule.py --name MyNewRule --prefix C --code 123 \
 ```
 
 This runs steps 2-6 above for an AST rule. You can also use this for
-other kinds of rules, you'll just need to manually change the `impl
-AstRule` block to the correct one in the new rule file, and the new
-line added in `rules/mod.rs`.
-
-It can be very helpful to look at the AST for a sample file to know
-what to look for when writing your rule: run `cargo dev print-ast` to
-see a pretty-printed AST. You can add `--cst` to see a "concrete
-syntax tree" that includes unnamed nodes.
+other kinds of rules, you'll just need to manually change the `impl AstRule`
+block to the correct one in the new rule file, and the new line added
+in `rules/mod.rs`.
 
 For some rules, it may be possible to automatically apply a fix for the user,
 though it isn't essential to include a fix when adding a new rule. These are
@@ -262,6 +257,31 @@ from Ruff. A fix may be one of:
 If you help writing rules, we recommend checking the implementation of existing
 rules to see if anything similar already exists. You can also raise a draft pull
 request to ask for assistance from other developers.
+
+### Inspecting Fortran ASTs
+
+When writing an AST rule, it can be helpful to inspect a representative Fortran
+file to confirm the tree-sitter node names and structure. You can view the AST
+by running the following from the project root:
+
+```bash
+cargo dev print-ast path/to/file.f90
+```
+
+By default, the command prints a readable tree with named nodes. The printed
+node names are those that can be referenced using the `kind!` and `kind_ids!`
+macros.  Adding `--cst` includes 'unnamed' syntax nodes, such as keywords and
+punctuation:
+
+```bash
+cargo dev print-ast path/to/file.f90 --cst
+```
+
+These extra nodes can be accessed using the `kw!` macro, and by using the `| kw`
+modifier in `kind_ids!`.
+
+The `--fortitude` option instead prints Fortitude's Rust AST types.
+`--fortitude` and `--cst` cannot be used together.
 
 ### Naming and Categorising Rules
 
