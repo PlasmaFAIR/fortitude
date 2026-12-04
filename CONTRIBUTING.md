@@ -54,27 +54,32 @@ if you choose to install `nextest`.
 ### Use of Generative AI
 
 We accept the usage of generative AI tools to assist with software development,
-subject to the following policies:
+but wish to see them used responsibly and transparently. Please adhere to the
+following policies:
 
-- **Human accountability**: There must be a human-in-the-loop who can take
-  responsibility for the submission. Fully autonomous contributions will be
-  rejected.
-- **Understanding and Review**: Any generated code must be thoroughly
-  reviewed and understood by the contributor. You must be able to explain
-  any design decisions to the reviewers and respond meaningfully to feedback.
+- **Human accountability**: There *must* be a human-in-the-loop who can take
+  responsibility for the submission. We may right to reject any contributions we
+  believe to be generated fully autonomously.
+- **Understanding and Review**: Any generated code must be thoroughly reviewed
+  and understood by the contributor. You must be able to explain any design
+  decisions to the reviewers and respond meaningfully to feedback.
 - **Code Quality**: AI-generated code can introduce unnecessary complexity and
-  abstractions. Please ensure that solutions are as simple, maintainable and
-  consistent with the existing codebase as possible.
+  abstractions. Please review any generated code to ensure that solutions are as
+  simple, maintainable and consistent with the existing codebase as possible.
 - **Testing**: AI-generated tests must be reviewed with the same rigour as other
   contributions. Tests must be concise, understandable to a human reviewer, and
   meaningfully validate the intended behaviour.
-- **Transparency**: We permit the use of AI tools to assist with communications
-  in issues and pull requests, including spelling and grammar checking.
-  However, any substantive AI-generated content must be disclosed.
-- **AI-Assisted Code Review**: Please do not use GitHub Copilot or similar AI
-  tools to automatically review pull requests. Its suggestions can be misleading
-  and introduce noise to the review process, increasing the work burden on the
-  human reviewers.
+- **Communication**: We permit the use of AI tools to assist with communications
+  in issues and pull requests, including spelling, grammar checking, and
+  translation.  However, please do not use AI tools to fully generate the text
+  of issues and pull requests or in any comments. If a maintainer suspects you
+  do not understand your submission, it may be closed.
+- **Community Building**: Issues labelled `good first issue` are intended to serve
+  as a learning experience for new contributors and help us to build our community.
+  AI tools may not be used to fully automate their resolution.
+- **AI-Assisted Code Review**: Please do not use AI tools to automatically
+  review pull requests. Its suggestions can be misleading and introduce noise to
+  the review process, increasing the work burden on the human reviewers.
 
 ## Building and running from source
 
