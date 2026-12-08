@@ -268,20 +268,23 @@ by running the following from the project root:
 cargo dev print-ast path/to/file.f90
 ```
 
-By default, the command prints a readable tree with named nodes. The printed
-node names are those that can be referenced using the `kind!` and `kind_ids!`
-macros.  Adding `--cst` includes 'unnamed' syntax nodes, such as keywords and
-punctuation:
+The printed node names are represented by tree-sitter as 'named nodes'. They can
+be referenced using the `kind!` and `kind_ids!` macros.
+
+Adding `--cst` will print the 'Concrete Syntax Tree', which includes nodes
+such as keywords and punctuation:
 
 ```bash
 cargo dev print-ast path/to/file.f90 --cst
 ```
 
-These extra nodes can be accessed using the `kw!` macro, and by using the `| kw`
-modifier in `kind_ids!`.
+These extra nodes are represented by tree-sitter as 'unnamed nodes'. They can be
+accessed using the `kw!` macro, and by using the `| kw` modifier in `kind_ids!`.
 
-The `--fortitude` option instead prints Fortitude's Rust AST types.
-`--fortitude` and `--cst` cannot be used together.
+The `--fortitude` option instead prints Fortitude's Rust AST types. These are
+types defined within the `fortitude_sitter` crate that offer additional semantic
+information and/or a higher-level view over the AST than the textual interface
+offered by tree-sitter. 
 
 ### Naming and Categorising Rules
 
