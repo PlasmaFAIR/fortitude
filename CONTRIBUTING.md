@@ -51,6 +51,36 @@ cargo install cargo-nextest --locked
 Throughout this guide, any usages of `cargo test` can be replaced with `cargo nextest run`,
 if you choose to install `nextest`.
 
+### Use of Generative AI
+
+We accept the usage of generative AI tools to assist with software development,
+but wish to see them used responsibly and transparently. Please adhere to the
+following policies:
+
+- **Human accountability**: There *must* be a human-in-the-loop who can take
+  responsibility for the submission. We may reject any contributions we
+  believe to be generated fully autonomously.
+- **Understanding and Review**: Any generated code must be thoroughly reviewed
+  and understood by the contributor. You must be able to explain any design
+  decisions to the reviewers and respond meaningfully to feedback.
+- **Code Quality**: AI-generated code can introduce unnecessary complexity and
+  abstractions. Please review any generated code to ensure that solutions are as
+  simple, maintainable and consistent with the existing codebase as possible.
+- **Testing**: AI-generated tests must be reviewed with the same rigour as other
+  contributions. Tests must be concise, understandable to a human reviewer, and
+  meaningfully validate the intended behaviour.
+- **Communication**: We permit the use of AI tools to assist with communications
+  in issues and pull requests, including spelling, grammar checking, and
+  translation.  However, please do not use AI tools to fully generate the text
+  of issues and pull requests or in any comments. If a maintainer suspects you
+  do not understand your submission, it may be closed.
+- **Community Building**: Issues labelled `good first issue` are intended to serve
+  as a learning experience for new contributors and help us to build our community.
+  AI tools may not be used to fully automate their resolution.
+- **AI-Assisted Code Review**: Please do not use AI tools to automatically
+  review pull requests. Its suggestions can be misleading and introduce noise to
+  the review process, increasing the work burden on the human reviewers.
+
 ## Building and running from source
 
 To build Fortitude from source, you must first have a working Rust environment
@@ -205,14 +235,9 @@ python3 scripts/add_rule.py --name MyNewRule --prefix C --code 123 \
 ```
 
 This runs steps 2-6 above for an AST rule. You can also use this for
-other kinds of rules, you'll just need to manually change the `impl
-AstRule` block to the correct one in the new rule file, and the new
-line added in `rules/mod.rs`.
-
-It can be very helpful to look at the AST for a sample file to know
-what to look for when writing your rule: run `cargo dev print-ast` to
-see a pretty-printed AST. You can add `--cst` to see a "concrete
-syntax tree" that includes unnamed nodes.
+other kinds of rules, you'll just need to manually change the `impl AstRule`
+block to the correct one in the new rule file, and the new line added
+in `rules/mod.rs`.
 
 For some rules, it may be possible to automatically apply a fix for the user,
 though it isn't essential to include a fix when adding a new rule. These are
@@ -232,6 +257,34 @@ from Ruff. A fix may be one of:
 If you help writing rules, we recommend checking the implementation of existing
 rules to see if anything similar already exists. You can also raise a draft pull
 request to ask for assistance from other developers.
+
+### Inspecting Fortran ASTs
+
+When writing an AST rule, it can be helpful to inspect a representative Fortran
+file to confirm the tree-sitter node names and structure. You can view the AST
+by running the following from the project root:
+
+```bash
+cargo dev print-ast path/to/file.f90
+```
+
+The printed node names are represented by tree-sitter as 'named nodes'. They can
+be referenced using the `kind!` and `kind_ids!` macros.
+
+Adding `--cst` will print the 'Concrete Syntax Tree', which includes nodes
+such as keywords and punctuation:
+
+```bash
+cargo dev print-ast path/to/file.f90 --cst
+```
+
+These extra nodes are represented by tree-sitter as 'unnamed nodes'. They can be
+accessed using the `kw!` macro, and by using the `| kw` modifier in `kind_ids!`.
+
+The `--fortitude` option instead prints Fortitude's Rust AST types. These are
+types defined within the `fortitude_sitter` crate that offer additional semantic
+information and/or a higher-level view over the AST than the textual interface
+offered by tree-sitter. 
 
 ### Naming and Categorising Rules
 
