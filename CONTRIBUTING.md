@@ -58,7 +58,7 @@ but wish to see them used responsibly and transparently. Please adhere to the
 following policies:
 
 - **Human accountability**: There *must* be a human-in-the-loop who can take
-  responsibility for the submission. We may right to reject any contributions we
+  responsibility for the submission. We may reject any contributions we
   believe to be generated fully autonomously.
 - **Understanding and Review**: Any generated code must be thoroughly reviewed
   and understood by the contributor. You must be able to explain any design
