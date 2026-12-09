@@ -1,0 +1,44 @@
+---
+source: crates/fortitude_linter/src/rules/style/mod.rs
+expression: diagnostics
+---
+S331 Required argument 'third_arg' follows an optional argument
+ --> ./resources/test/fixtures/style/S331.f90:1:47
+  |
+1 | subroutine show_values(first_arg, second_arg, third_arg)
+  |                                               ^^^^^^^^^
+2 |   implicit none
+3 |   integer, intent(in) :: first_arg, third_arg
+  |
+
+S331 Required argument 'Second' follows an optional argument
+ --> ./resources/test/fixtures/style/S331.f90:7:35
+  |
+5 | end subroutine show_values
+6 |
+7 | integer function combine(Maybe_A, Second, &
+  |                                   ^^^^^^
+8 |                          Maybe_B, Fourth) result(total)
+9 |   implicit none
+  |
+
+S331 Required argument 'Fourth' follows an optional argument
+  --> ./resources/test/fixtures/style/S331.f90:8:35
+   |
+ 7 | integer function combine(Maybe_A, Second, &
+ 8 |                          Maybe_B, Fourth) result(total)
+   |                                   ^^^^^^
+ 9 |   implicit none
+10 |   integer, intent(in) :: maybe_a, second, maybe_b, fourth
+   |
+
+S331 Required argument 'second' follows an optional argument
+  --> ./resources/test/fixtures/style/S331.f90:19:27
+   |
+17 |   integer, intent(in) :: first, second
+18 | contains
+19 |   subroutine inner(first, second)
+   |                           ^^^^^^
+20 |     integer, intent(in), optional :: first(:)
+21 |     integer, intent(in) :: second
+   |
