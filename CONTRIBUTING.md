@@ -69,11 +69,10 @@ following policies:
 - **Testing**: AI-generated tests must be reviewed with the same rigour as other
   contributions. Tests must be concise, understandable to a human reviewer, and
   meaningfully validate the intended behaviour.
-- **Communication**: We permit the use of AI tools to assist with communications
-  in issues and pull requests, including spelling, grammar checking, and
-  translation.  However, please do not use AI tools to fully generate the text
-  of issues and pull requests or in any comments. If a maintainer suspects you
-  do not understand your submission, it may be closed.
+- **Communication**: Pull request descriptions must be human-written.
+  AI tools are only allowed for spelling, grammar checking, and translation.
+  translation. If a maintainer suspects you do not understand your submission,
+  it may be closed.
 - **Community Building**: Issues labelled `good first issue` are intended to serve
   as a learning experience for new contributors and help us to build our community.
   AI tools may not be used to fully automate their resolution.
