@@ -57,9 +57,8 @@ We accept the usage of generative AI tools to assist with software development,
 but wish to see them used responsibly and transparently. Please adhere to the
 following policies:
 
-- **Human accountability**: There *must* be a human-in-the-loop who can take
-  responsibility for the submission. We may reject any contributions we
-  believe to be generated fully autonomously.
+- **Human accountability**: *You* are fully responsible for your submissions.
+  We may reject any contributions we believe to be generated fully autonomously.
 - **Understanding and Review**: Any generated code must be thoroughly reviewed
   and understood by the contributor. You must be able to explain any design
   decisions to the reviewers and respond meaningfully to feedback.
