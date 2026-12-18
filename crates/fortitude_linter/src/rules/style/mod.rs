@@ -9,6 +9,7 @@ pub mod inconsistent_dimension;
 pub mod keywords;
 pub mod line_length;
 pub mod literals;
+pub(crate) mod required_argument_after_optional;
 pub(crate) mod semicolons;
 pub mod strings;
 pub mod superfluous_while_true;
@@ -70,6 +71,7 @@ mod tests {
     #[test_case(Rule::SuperfluousWhileTrue, Path::new("S301.f90"))]
     #[test_case(Rule::KeywordReuse, Path::new("S311_keyword_reuse.f90"))]
     #[test_case(Rule::WholeArrayIndexing, Path::new("S321.f90"))]
+    #[test_case(Rule::RequiredArgumentAfterOptional, Path::new("S331.f90"))]
     fn rules(rule_code: Rule, path: &Path) -> Result<()> {
         let snapshot = format!("{}_{}", rule_code.as_ref(), path.to_string_lossy());
         let diagnostics = test_path(
@@ -84,6 +86,7 @@ mod tests {
     #[test_case(Rule::LineTooLong, Path::new("S001_line_length_pfunit_ok.pf"))]
     #[test_case(Rule::SuperfluousImplicitNone, Path::new("S201_ok.f90"))]
     #[test_case(Rule::UnsortedUses, Path::new("S271_ok.f90"))]
+    #[test_case(Rule::RequiredArgumentAfterOptional, Path::new("S331_ok.f90"))]
     fn rules_pass(rule_code: Rule, path: &Path) -> Result<()> {
         let diagnostics = test_path(
             Path::new("style").join(path).as_path(),
